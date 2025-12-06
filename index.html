@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>관계 온도계</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fafafa;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            background: white;
+            padding: 30px;
+            margin: auto;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        input {
+            width: 80%;
+            padding: 12px;
+            font-size: 18px;
+            border-radius: 10px;
+            border: 1px solid #bbb;
+            margin-bottom: 15px;
+        }
+
+        button {
+            width: 85%;
+            padding: 12px;
+            font-size: 18px;
+            background: #4e73df;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        button:hover {
+            background: #3b5dc9;
+        }
+
+        .result-box {
+            background: #f1f4ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-size: 17px;
+            line-height: 1.6;
+            text-align: left;
+        }
+
+        .temperature {
+            font-size: 25px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .tip {
+            margin-top: 15px;
+            padding: 10px;
+            background: #fff5d1;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>관계 온도계 🔥</h1>
+
+        <input type="number" id="temperatureInput" placeholder="0~100 사이의 관계 온도 입력" />
+        <button onclick="checkRelationship()">결과 보기</button>
+
+        <div id="result" class="result-box" style="display:none;"></div>
+    </div>
+
+    <script>
+        function checkRelationship() {
+            const temp = Number(document.getElementById("temperatureInput").value);
+            const resultBox = document.getElementById("result");
+
+            if (isNaN(temp) || temp < 0 || temp > 100) {
+                resultBox.style.display = "block";
+                resultBox.innerHTML = "<b>0~100 사이 숫자를 입력해주세요!</b>";
+                return;
+            }
+
+            let status = "";
+            let reason = "";
+            let tip = "";
+
+            if (temp >= 80) {
+                status = "🔥 매우 뜨거운 관계";
+                reason = "서로 신뢰와 관심이 충분하며 긍정적인 상호작용이 많아요.";
+                tip = "지금처럼만 대화와 관심을 이어가면 아주 좋아!";
+            } 
+            else if (temp >= 60) {
+                status = "🙂 좋은 관계";
+                reason = "대체로 안정적이고 서로 편안하게 느끼는 단계예요.";
+                tip = "가끔 고마움을 표현하면 관계가 더 단단해져요.";
+            } 
+            else if (temp >= 40) {
+                status = "😐 무난한 관계";
+                reason = "큰 문제는 없지만 서로에 대한 관심이 조금 부족해요.";
+                tip = "짧은 메시지로나마 먼저 안부를 물어보는 것이 좋아요.";
+            } 
+            else if (temp >= 20) {
+                status = "🥶 식어가는 관계";
+                reason = "소통 부족이나 오해가 쌓였을 가능성이 있어요.";
+                tip = "솔직하지만 부드럽게 내 감정을 공유해보는 것이 효과적이에요.";
+            } 
+            else {
+                status = "💔 매우 낮은 관계";
+                reason = "감정적 거리감이 크고 상호 관심이 거의 없는 상태예요.";
+                tip = "필요하다면 시간을 두고 서로에게 여유를 주는 것도 좋은 방법이에요.";
+            }
+
+            resultBox.style.display = "block";
+            resultBox.innerHTML = `
+                <div class="temperature">${status}</div>
+                <div>${reason}</div>
+                <div class="tip"><b>관계 개선 팁:</b> ${tip}</div>
+            `;
+        }
+    </script>
+</body>
+</html>
